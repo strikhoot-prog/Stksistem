@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>STK SISTEM - Grava Laser Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --whatsapp: #25d366;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://www.transparenttextures.com/patterns/circuit-board.png'), 
+                              linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0d1117 100%);
+            background-repeat: repeat, no-repeat;
+            background-attachment: fixed;
+            background-size: auto, cover;
+            padding-bottom: 70px;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 12px 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            padding: 8px 20px 8px 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(145deg, #ffffff, #e0e7ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.4);
+            top: -4px;
+            left: -4px;
+        }
+
+        .logo-text {
+            text-align: left;
+        }
+
+        .logo-text .brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #fff, #bfdbfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text .brand small {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .logo-text .slogan {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo-text .slogan::before {
+            content: "⚡";
+            font-size: 10px;
+        }
+
+        .logo-text .phone {
+            font-size: 0.7rem;
+            font-family: monospace;
+            background: rgba(0,0,0,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+
+        .page-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(2px);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0;
+            width: auto;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            box-shadow: 0 2px 10px rgba(37,99,235,0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        .utilidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .utilidade-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .utilidade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .utilidade-img {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .utilidade-info {
+            padding: 12px;
+        }
+
+        .utilidade-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .utilidade-info p {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .utilidade-local {
+            font-size: 0.7rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 5px;
+        }
+
+        .badge-categoria {
+            display: inline-block;
+            background: var(--primary-light);
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            font-family: inherit;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp) 0%, #128C7E 100%);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-info {
+            padding: 8px;
+            background: white;
+        }
+
+        .gallery-info .material {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gallery-info .date {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            margin: 0;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.1);
+            background: #dc2626;
+        }
+
+        .video-gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .video-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .video-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: #000;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            max-height: 280px;
+            display: block;
+        }
+
+        .video-info {
+            padding: 12px;
+            background: white;
+        }
+
+        .video-info .title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .video-info .description {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .video-info .date {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .delete-video-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            margin: 0;
+            z-index: 10;
+        }
+
+        .delete-video-btn:hover {
+            transform: scale(1.1);
+            background: #dc2626;
+        }
+
+        .empty-gallery {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--gray);
+            background: rgba(255,255,255,0.5);
+            border-radius: 12px;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .service-item {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .loja-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 3px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .loja-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .loja-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .loja-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .iframe-wrapper {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 65vh;
+            border: none;
+            display: block;
+        }
+
+        .loja-footer {
+            text-align: center;
+            margin-top: 15px;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .loja-footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 600px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+            border-radius: 25px 25px 0 0;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 6px 8px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            flex: 1;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .info-text {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        hr {
+            margin: 15px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 500px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .page-title {
+                white-space: normal;
+                text-align: center;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .logo {
+                padding: 6px 16px;
+            }
+            .logo-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 22px;
+            }
+            .logo-text .brand {
+                font-size: 1rem;
+            }
+            iframe {
+                height: 55vh;
+            }
+            nav a {
+                font-size: 9px;
+                padding: 4px 4px;
+            }
+            .nav-icon {
+                font-size: 18px;
+            }
+            .utilidades-grid {
+                grid-template-columns: 1fr;
+            }
+            .tabs {
+                flex-wrap: wrap;
+            }
+            .tab-btn {
+                flex: 1;
+                text-align: center;
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon">
+                <span>🎯</span>
+            </div>
+            <div class="logo-text">
+                <div class="brand">STK SISTEM <small>PRO</small></div>
+                <div class="slogan">Gravação a Laser de Precisão</div>
+                <div class="phone">📞 (65) 99203-6643</div>
+            </div>
+        </div>
+        <div class="page-title" id="page-title">
+            <span>📋</span> Clientes
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    
+    <!-- Página Cadastro -->
+    <div id="cadastro" class="page active">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="trocarTab('clientes-tab', this)"><span>📝</span> Cadastro</button>
+            <button class="tab-btn" onclick="trocarTab('utilidades-tab', this)"><span>🏛️</span> Utilidades Públicas</button>
+        </div>
+        
+        <div id="clientes-tab" class="tab-content active-tab">
+            <div class="card">
+                <h3><span>📝</span> Novo Cliente</h3>
+                <label><span>👤</span> Nome Completo *</label>
+                <input type="text" id="clienteNome" placeholder="Digite o nome completo">
+                <label><span>📍</span> Endereço</label>
+                <input type="text" id="clienteEndereco" placeholder="Rua, número, bairro">
+                <label><span>📞</span> Telefone *</label>
+                <input type="tel" id="clienteTelefone" placeholder="(00) 00000-0000">
+                <label><span>✉️</span> E-mail (opcional)</label>
+                <input type="email" id="clienteEmail" placeholder="seu@email.com">
+                <button onclick="salvarCliente()"><span>💾</span> Salvar Cliente</button>
+            </div>
+            <div class="card">
+                <h3><span>📋</span> Últimos Clientes</h3>
+                <div id="listaClientes">Nenhum cliente cadastrado ainda.</div>
+            </div>
+        </div>
+        
+        <div id="utilidades-tab" class="tab-content">
+            <div class="card">
+                <h3><span>🏛️</span> Serviços Públicos - Mato Grosso</h3>
+                <div class="info-text" style="margin-bottom: 15px;"><span>📍</span> Links úteis e serviços essenciais do estado de Mato Grosso</div>
+                <div class="utilidades-grid" id="utilidadesGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Serviços -->
+    <div id="servicos" class="page">
+        <div class="card">
+            <h3><span>🎯</span> Orçamento de Gravação</h3>
+            <label><span>📦</span> Tipo de Material</label>
+            <select id="tipoMaterial">
+                <option value="Acrílicos">🔮 Acrílicos</option>
+                <option value="Metais">⚙️ Metais</option>
+                <option value="Couro">👝 Couro</option>
+                <option value="MDF">🪵 MDF</option>
+                <option value="Madeira">🌳 Madeira</option>
+                <option value="Vidro">🍷 Vidro</option>
+                <option value="Outros">✨ Outros</option>
+            </select>
+            <label><span>🖼️</span> Upload da Imagem</label>
+            <input type="file" id="arquivoImagem" accept=".jpg, .jpeg, .png">
+            <div class="info-text"><span>✓</span> Formatos: JPG, PNG (max 5MB)</div>
+            <label><span>📝</span> Observações</label>
+            <textarea id="observacoes" rows="3" placeholder="Descreva detalhes do trabalho..."></textarea>
+            <button onclick="enviarOrcamento()"><span>📤</span> Enviar para Análise</button>
+        </div>
+        
+        <div class="card">
+            <h3><span>💰</span> Tabela de Preços</h3>
+            <ul class="service-list">
+                <li class="service-item"><span>🔮 Acrílico (10x10cm)</span><span class="service-price">R$ 35,00</span></li>
+                <li class="service-item"><span>🪵 MDF (15x15cm)</span><span class="service-price">R$ 25,00</span></li>
+                <li class="service-item"><span>👝 Couro (personalizado)</span><span class="service-price">R$ 45,00</span></li>
+                <li class="service-item"><span>⚙️ Placa de Metal (12x8cm)</span><span class="service-price">R$ 60,00</span></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3><span>🖼️</span> Portfólio de Imagens</h3>
+            <div class="info-text" style="margin-bottom: 15px;"><span>📸</span> Clique em "Adicionar ao Portfólio" para salvar suas imagens</div>
+            <button onclick="abrirUploadPortfolio()"><span>➕</span> Adicionar Imagem</button>
+            <div id="galeriaServicos" class="gallery" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <!-- Página Vídeos -->
+    <div id="videos" class="page">
+        <div class="card">
+            <h3><span>🎬</span> Galeria de Vídeos</h3>
+            <div class="info-text" style="margin-bottom: 15px;"><span>📹</span> Clique em "Adicionar Vídeo" para salvar seus vídeos em MP4</div>
+            <button onclick="abrirUploadVideo()"><span>➕</span> Adicionar Vídeo</button>
+            <div id="galeriaVideos" class="video-gallery" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <!-- Página Loja -->
+    <div id="loja" class="page">
+        <div class="loja-container">
+            <div class="loja-card">
+                <div class="loja-header">
+                    <h2><span>🛒</span> Minha Loja <span>🏪</span></h2>
+                    <p>Confira nossos produtos no Mercado Livre</p>
+                </div>
+                <div class="iframe-wrapper">
+                    <iframe src="https://mercadolivre.com/sec/2T9fdUb" title="Loja"></iframe>
+                </div>
+                <div class="loja-footer">
+                    <span>🔗</span> <a href="https://mercadolivre.com/sec/2T9fdUb" target="_blank">Abrir no navegador</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Contato -->
+    <div id="contato" class="page">
+        <div class="card" style="text-align: center;">
+            <h3><span>📱</span> Fale Conosco</h3>
+            <p style="margin: 15px 0;">Clique abaixo para abrir o WhatsApp</p>
+            <a href="https://wa.me/5565992036643?text=Olá! Gostaria de um orçamento." target="_blank" style="text-decoration: none;">
+                <button class="btn-whatsapp"><span>💬</span> Chamar no WhatsApp</button>
+            </a>
+            <hr>
+            <p><span>📞</span> <strong>Telefone:</strong> (65) 99203-6643</p>
+            <p><span>⏰</span> <strong>Horário:</strong> Seg-Sex 8h às 18h</p>
+            <p><span>📍</span> <strong>Localização:</strong> Atendemos toda região</p>
+        </div>
+    </div>
+
+</div>
+
+<nav>
+    <a href="#" onclick="showPage('cadastro', '📋 Clientes')"><span class="nav-icon">👥</span><span>Clientes</span></a>
+    <a href="#" onclick="showPage('servicos', '🛠️ Serviços')"><span class="nav-icon">⚡</span><span>Serviços</span></a>
+    <a href="#" onclick="showPage('videos', '🎬 Vídeos')"><span class="nav-icon">📹</span><span>Vídeos</span></a>
+    <a href="#" onclick="showPage('loja', '🛒 Loja')"><span class="nav-icon">🏪</span><span>Loja</span></a>
+    <a href="#" onclick="showPage('contato', '💬 Contato')"><span class="nav-icon">📞</span><span>Contato</span></a>
+</nav>
+
+<script>
+    // ==================== BANCO DE DADOS INDEXEDDB ====================
+    const DB_NAME = 'StkSistemDB';
+    const DB_VERSION = 2;
+    
+    let db = null;
+    let clientes = [];
+
+    // Abrir banco de dados
+    function abrirBancoDados() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            
+            request.onerror = (event) => {
+                console.error('Erro ao abrir banco:', event.target.error);
+                reject(event.target.error);
+            };
+            
+            request.onsuccess = (event) => {
+                db = event.target.result;
+                console.log('Banco de dados conectado com sucesso!');
+                resolve(db);
+            };
+            
+            request.onupgradeneeded = (event) => {
+                const banco = event.target.result;
+                
+                // Criar store para imagens
+                if (!banco.objectStoreNames.contains('imagens')) {
+                    const storeImagens = banco.createObjectStore('imagens', { keyPath: 'id', autoIncrement: true });
+                    storeImagens.createIndex('data', 'data', { unique: false });
+                    storeImagens.createIndex('material', 'material', { unique: false });
+                    console.log('Store de imagens criada');
+                }
+                
+                // Criar store para vídeos
+                if (!banco.objectStoreNames.contains('videos')) {
+                    const storeVideos = banco.createObjectStore('videos', { keyPath: 'id', autoIncrement: true });
+                    storeVideos.createIndex('data', 'data', { unique: false });
+                    storeVideos.createIndex('titulo', 'titulo', { unique: false });
+                    console.log('Store de vídeos criada');
+                }
+                
+                // Criar store para clientes
+                if (!banco.objectStoreNames.contains('clientes')) {
+                    const storeClientes = banco.createObjectStore('clientes', { keyPath: 'id', autoIncrement: true });
+                    storeClientes.createIndex('data', 'data', { unique: false });
+                    console.log('Store de clientes criada');
+                }
+            };
+        });
+    }
+
+    // ==================== FUNÇÕES PARA IMAGENS ====================
+    async function salvarImagem(imagemData, material) {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['imagens'], 'readwrite');
+            const store = transaction.objectStore('imagens');
+            
+            const novaImagem = {
+                url: imagemData,
+                material: material,
+                data: new Date().toLocaleDateString('pt-BR'),
+                timestamp: Date.now()
+            };
+            
+            const request = store.add(novaImagem);
+            
+            request.onsuccess = () => {
+                console.log('Imagem salva com sucesso!');
+                resolve();
+            };
+            
+            request.onerror = (event) => {
+                console.error('Erro ao salvar imagem:', event.target.error);
+                reject(event.target.error);
+            };
+        });
+    }
+
+    async function carregarImagens() {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['imagens'], 'readonly');
+            const store = transaction.objectStore('imagens');
+            const index = store.index('data');
+            const request = index.openCursor(null, 'prev');
+            
+            const imagens = [];
+            
+            request.onsuccess = (event) => {
+                const cursor = event.target.result;
+                if (cursor) {
+                    imagens.push(cursor.value);
+                    cursor.continue();
+                } else {
+                    resolve(imagens);
+                }
+            };
+            
+            request.onerror = (event) => {
+                reject(event.target.error);
+            };
+        });
+    }
+
+    async function excluirImagem(id) {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['imagens'], 'readwrite');
+            const store = transaction.objectStore('imagens');
+            const request = store.delete(id);
+            
+            request.onsuccess = () => {
+                console.log('Imagem excluída com sucesso!');
+                resolve();
+            };
+            
+            request.onerror = (event) => {
+                reject(event.target.error);
+            };
+        });
+    }
+
+    // ==================== FUNÇÕES PARA VÍDEOS ====================
+    async function salvarVideo(videoData, titulo, descricao) {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['videos'], 'readwrite');
+            const store = transaction.objectStore('videos');
+            
+            const novoVideo = {
+                url: videoData,
+                titulo: titulo,
+                descricao: descricao,
+                data: new Date().toLocaleDateString('pt-BR'),
+                timestamp: Date.now()
+            };
+            
+            const request = store.add(novoVideo);
+            
+            request.onsuccess = () => {
+                console.log('Vídeo salvo com sucesso!');
+                resolve();
+            };
+            
+            request.onerror = (event) => {
+                console.error('Erro ao salvar vídeo:', event.target.error);
+                reject(event.target.error);
+            };
+        });
+    }
+
+    async function carregarVideos() {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['videos'], 'readonly');
+            const store = transaction.objectStore('videos');
+            const index = store.index('data');
+            const request = index.openCursor(null, 'prev');
+            
+            const videos = [];
+            
+            request.onsuccess = (event) => {
+                const cursor = event.target.result;
+                if (cursor) {
+                    videos.push(cursor.value);
+                    cursor.continue();
+                } else {
+                    resolve(videos);
+                }
+            };
+            
+            request.onerror = (event) => {
+                reject(event.target.error);
+            };
+        });
+    }
+
+    async function excluirVideo(id) {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['videos'], 'readwrite');
+            const store = transaction.objectStore('videos');
+            const request = store.delete(id);
+            
+            request.onsuccess = () => {
+                console.log('Vídeo excluído com sucesso!');
+                resolve();
+            };
+            
+            request.onerror = (event) => {
+                reject(event.target.error);
+            };
+        });
+    }
+
+    // ==================== FUNÇÕES PARA CLIENTES ====================
+    async function salvarClienteBanco(cliente) {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['clientes'], 'readwrite');
+            const store = transaction.objectStore('clientes');
+            
+            const novoCliente = {
+                ...cliente,
+                timestamp: Date.now()
+            };
+            
+            const request = store.add(novoCliente);
+            
+            request.onsuccess = () => {
+                console.log('Cliente salvo com sucesso!');
+                resolve();
+            };
+            
+            request.onerror = (event) => {
+                reject(event.target.error);
+            };
+        });
+    }
+
+    async function carregarClientesBanco() {
+        if (!db) await abrirBancoDados();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['clientes'], 'readonly');
+            const store = transaction.objectStore('clientes');
+            const index = store.index('data');
+            const request = index.openCursor(null, 'prev');
+            
+            const clientes = [];
+            
+            request.onsuccess = (event) => {
+                const cursor = event.target.result;
+                if (cursor) {
+                    clientes.push(cursor.value);
+                    cursor.continue();
+                } else {
+                    resolve(clientes);
+                }
+            };
+            
+            request.onerror = (event) => {
+                reject(event.target.error);
+            };
+        });
+    }
+
+    // ==================== FUNÇÕES DE INTERFACE ====================
+    function showToast(mensagem, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-message';
+        toast.style.background = isError ? 'rgba(220, 38, 38, 0.95)' : 'rgba(30, 41, 59, 0.95)';
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span> ${mensagem}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    async function atualizarGaleriaImagens() {
+        const galeriaDiv = document.getElementById('galeriaServicos');
+        const imagens = await carregarImagens();
+        
+        if (imagens.length === 0) {
+            galeriaDiv.innerHTML = '<div class="empty-gallery"><span>📸</span> Nenhuma imagem salva ainda.<br>Clique em "Adicionar Imagem" para começar!</div>';
+            return;
+        }
+        
+        let html = '';
+        imagens.forEach(img => {
+            html += `<div class="gallery-item">
+                        <img src="${img.url}" alt="${img.material}">
+                        <div class="gallery-info">
+                            <div class="material"><span>🎯</span> ${img.material}</div>
+                            <div class="date"><span>📅</span> ${img.data}</div>
+                        </div>
+                        <button class="delete-btn" onclick="excluirImagemHandler(${img.id})"><span>🗑️</span></button>
+                    </div>`;
+        });
+        galeriaDiv.innerHTML = html;
+    }
+
+    async function atualizarGaleriaVideos() {
+        const galeriaDiv = document.getElementById('galeriaVideos');
+        const videos = await carregarVideos();
+        
+        if (videos.length === 0) {
+            galeriaDiv.innerHTML = '<div class="empty-gallery"><span>📹</span> Nenhum vídeo salvo ainda.<br>Clique em "Adicionar Vídeo" para começar!</div>';
+            return;
+        }
+        
+        let html = '';
+        videos.forEach(video => {
+            html += `<div class="video-item">
+                        <div class="video-wrapper">
+                            <video controls preload="metadata">
+                                <source src="${video.url}" type="video/mp4">
+                                Seu navegador não suporta vídeo.
+                            </video>
+                            <button class="delete-video-btn" onclick="excluirVideoHandler(${video.id})"><span>🗑️</span></button>
+                        </div>
+                        <div class="video-info">
+                            <div class="title"><span>🎬</span> ${video.titulo}</div>
+                            <div class="description"><span>📝</span> ${video.descricao || 'Sem descrição'}</div>
+                            <div class="date"><span>📅</span> ${video.data}</div>
+                        </div>
+                    </div>`;
+        });
+        galeriaDiv.innerHTML = html;
+    }
+
+    async function atualizarListaClientes() {
+        const listaDiv = document.getElementById('listaClientes');
+        const clientes = await carregarClientesBanco();
+        
+        if (clientes.length === 0) {
+            listaDiv.innerHTML = '<div class="empty-gallery"><span>👥</span> Nenhum cliente cadastrado ainda.</div>';
+            return;
+        }
+        
+        let html = '<ul style="list-style: none;">';
+        clientes.slice(0, 5).forEach(cliente => {
+            html += `<li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                        <strong><span>👤</span> ${cliente.nome}</strong><br>
+                        <span>📞</span> ${cliente.telefone}<br>
+                        <small><span>📅</span> ${cliente.data}</small>
+                    </li>`;
+        });
+        html += '</ul>';
+        listaDiv.innerHTML = html;
+    }
+
+    // ==================== HANDLERS ====================
+    async function excluirImagemHandler(id) {
+        if (confirm('Deseja realmente excluir esta imagem?')) {
+            await excluirImagem(id);
+            await atualizarGaleriaImagens();
+            showToast('✅ Imagem excluída com sucesso!');
+        }
+    }
+
+    async function excluirVideoHandler(id) {
+        if (confirm('Deseja realmente excluir este vídeo?')) {
+            await excluirVideo(id);
+            await atualizarGaleriaVideos();
+            showToast('✅ Vídeo excluído com sucesso!');
+        }
+    }
+
+    function abrirUploadPortfolio() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.jpg, .jpeg, .png';
+        input.onchange = async function(e) {
+            const arquivo = e.target.files[0];
+            if (arquivo) {
+                if (arquivo.size > 5 * 1024 * 1024) {
+                    showToast('❌ Arquivo muito grande! Máximo 5MB.', true);
+                    return;
+                }
+                const material = prompt('Digite o tipo de material:', 'Acrílicos');
+                if (material) {
+                    const reader = new FileReader();
+                    reader.onload = async function(event) {
+                        await salvarImagem(event.target.result, material);
+                        await atualizarGaleriaImagens();
+                        showToast('✅ Imagem salva no banco de dados!');
+                    };
+                    reader.readAsDataURL(arquivo);
+                }
+            }
+        };
+        input.click();
+    }
+
+    function abrirUploadVideo() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.mp4';
+        input.onchange = async function(e) {
+            const arquivo = e.target.files[0];
+            if (arquivo) {
+                if (arquivo.size > 50 * 1024 * 1024) {
+                    showToast('❌ Vídeo muito grande! Máximo 50MB.', true);
+                    return;
+                }
+                const titulo = prompt('Digite o título do vídeo:', 'Trabalho em Acrílico');
+                if (titulo) {
+                    const descricao = prompt('Digite uma breve descrição:', '');
+                    const reader = new FileReader();
+                    reader.onload = async function(event) {
+                        await salvarVideo(event.target.result, titulo, descricao || '');
+                        await atualizarGaleriaVideos();
+                        showToast('✅ Vídeo salvo no banco de dados!');
+                    };
+                    reader.readAsDataURL(arquivo);
+                }
+            }
+        };
+        input.click();
+    }
+
+    async function salvarCliente() {
+        const nome = document.getElementById('clienteNome').value.trim();
+        const telefone = document.getElementById('clienteTelefone').value.trim();
+        
+        if (!nome || !telefone) {
+            showToast('❌ Preencha nome e telefone!', true);
+            return;
+        }
+        
+        const cliente = {
+            nome: nome,
+            endereco: document.getElementById('clienteEndereco').value.trim(),
+            telefone: telefone,
+            email: document.getElementById('clienteEmail').value.trim(),
+            data: new Date().toLocaleDateString('pt-BR')
+        };
+        
+        await salvarClienteBanco(cliente);
+        await atualizarListaClientes();
+        
+        document.getElementById('clienteNome').value = '';
+        document.getElementById('clienteEndereco').value = '';
+        document.getElementById('clienteTelefone').value = '';
+        document.getElementById('clienteEmail').value = '';
+        
+        showToast('✅ Cliente salvo com sucesso!');
+    }
+
+    function enviarOrcamento() {
+        const material = document.getElementById('tipoMaterial').value;
+        const arquivo = document.getElementById('arquivoImagem').files[0];
+        const observacoes = document.getElementById('observacoes').value.trim();
+        
+        let mensagem = `🎯 *ORÇAMENTO STK SISTEM*\n\n📦 Material: ${material}`;
+        if (observacoes) mensagem += `\n📝 ${observacoes}`;
+        if (arquivo) mensagem += `\n📎 ${arquivo.name}`;
+        mensagem += `\n\nEnviado via App STK SISTEM`;
+        
+        const whatsappUrl = `https://wa.me/5565992036643?text=${encodeURIComponent(mensagem)}`;
+        if (arquivo) showToast('📎 Anexe o arquivo manualmente no WhatsApp!');
+        window.open(whatsappUrl, '_blank');
+        document.getElementById('observacoes').value = '';
+        showToast('📤 Orçamento enviado!');
+    }
+
+    function showPage(pageId, title) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.getElementById('page-title').innerHTML = `<span>${title.split(' ')[0]}</span> ${title.split(' ').slice(1).join(' ')}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function trocarTab(tabId, elemento) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active-tab'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active-tab');
+        elemento.classList.add('active');
+    }
+
+    function carregarUtilidades() {
+        const utilidadesMT = [
+            { nome: "Detran MT", descricao: "CNH, licenciamento e multas", link: "https://www.detran.mt.gov.br", icone: "🚗", local: "Cuiabá - MT", categoria: "Trânsito" },
+            { nome: "Sefaz MT", descricao: "Nota fiscal, IPVA e ICMS", link: "https://www.sefaz.mt.gov.br", icone: "💰", local: "Cuiabá - MT", categoria: "Fazenda" },
+            { nome: "Governo de MT", descricao: "Portal oficial do estado", link: "https://www.mt.gov.br", icone: "🏛️", local: "Cuiabá - MT", categoria: "Governo" },
+            { nome: "Polícia Civil MT", descricao: "Registro de ocorrências", link: "https://www.policiacivil.mt.gov.br", icone: "👮", local: "Cuiabá - MT", categoria: "Segurança" },
+            { nome: "SAMU 192", descricao: "Emergências médicas", link: "https://www.gov.br/saude/pt-br/composicao/samu", icone: "🚑", local: "Mato Grosso", categoria: "Saúde" },
+            { nome: "TJMT", descricao: "Tribunal de Justiça", link: "https://www.tjmt.jus.br", icone: "⚖️", local: "Cuiabá - MT", categoria: "Justiça" }
+        ];
+        
+        const grid = document.getElementById('utilidadesGrid');
+        let html = '';
+        utilidadesMT.forEach(util => {
+            html += `<a href="${util.link}" target="_blank" class="utilidade-card">
+                        <div class="utilidade-img"><span style="font-size: 48px;">${util.icone}</span></div>
+                        <div class="utilidade-info">
+                            <h4>${util.nome}</h4>
+                            <p>${util.descricao}</p>
+                            <div class="utilidade-local"><span>📍</span> ${util.local}</div>
+                            <span class="badge-categoria">${util.categoria}</span>
+                        </div>
+                    </a>`;
+        });
+        grid.innerHTML = html;
+    }
+
+    // Inicialização
+    async function inicializar() {
+        await abrirBancoDados();
+        await atualizarGaleriaImagens();
+        await atualizarGaleriaVideos();
+        await atualizarListaClientes();
+        carregarUtilidades();
+        
+        // Máscara de telefone
+        const telefoneInput = document.getElementById('clienteTelefone');
+        if (telefoneInput) {
+            telefoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 11) value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                else if (value.length >= 7) value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+                else if (value.length >= 3) value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+                e.target.value = value;
+            });
+        }
+    }
+    
+    inicializar();
+</script>
+
+</body>
+</html>
